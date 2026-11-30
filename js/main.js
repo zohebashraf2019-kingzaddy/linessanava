@@ -28,7 +28,12 @@
   // Mobile menu
   var toggle = $(".menu-toggle");
   if (toggle) {
+    var setTop = function () {
+      document.documentElement.style.setProperty("--menu-top", Math.max(0, header.getBoundingClientRect().bottom) + "px");
+    };
+    window.addEventListener("resize", function () { if (document.body.classList.contains("menu-open")) setTop(); });
     toggle.addEventListener("click", function () {
+      setTop();
       var open = document.body.classList.toggle("menu-open");
       toggle.setAttribute("aria-expanded", open);
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
