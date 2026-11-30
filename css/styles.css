@@ -317,3 +317,14 @@ details summary::marker{color:var(--gold)}
 .card-desc a{color:var(--gold);text-decoration:none;font-weight:500}
 @media (max-width:600px){.eyebrow::before,.eyebrow::after{display:none}}
 .split-media .inset{border-radius:50%;width:38%;object-fit:cover}
+
+/* Owner portrait: keep it a comfortable size instead of filling half the screen */
+.split--portrait{grid-template-columns:minmax(0,420px) 1fr;justify-content:center}
+.split--portrait .split-media{max-width:420px;width:100%;justify-self:center}
+.split--portrait .split-media img:not(.inset){aspect-ratio:4/5;object-position:50% 12%;max-height:540px}
+.split--portrait .split-media .inset{width:34%;right:-10%;bottom:-6%}
+@media (max-width:860px){
+  .split--portrait{grid-template-columns:1fr}
+  .split--portrait .split-media{max-width:340px}
+  .split--portrait .split-media .inset{right:-4%}
+}
